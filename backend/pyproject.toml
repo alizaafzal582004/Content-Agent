@@ -1,0 +1,43 @@
+[project]
+name = "content-agent-backend"
+version = "0.1.0"
+description = "FastAPI backend for the AI video editor"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn[standard]==0.55.0",
+    "sqlmodel==0.0.50",
+    "asyncmy==0.2.18",
+    "greenlet==3.5.6",
+    "cryptography==50.0.2",
+    "alembic==1.20.1",
+    "pydantic-settings==2.16.3",
+    "pyjwt==2.15.1",
+    "argon2-cffi==25.1.0",
+    "email-validator==2.4.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "aiosqlite==0.22.1",
+    "pytest-asyncio==1.5.0",
+    "httpx==0.29.0",
+    "factory-boy==3.3.3",
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "app"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
